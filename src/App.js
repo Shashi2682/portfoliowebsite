@@ -7,10 +7,10 @@ const EMAIL = 'nshashikant919@gmail.com';
 const PHONE = '+91-9356716443';
 const GITHUB = 'https://github.com/Shashi2682';
 const LINKEDIN = 'https://www.linkedin.com/in/shashikant-nalawade';
-// New resume (Google Drive folder). Both buttons use it until there's a direct link to the PDF file.
-const RESUME_URL = 'https://drive.google.com/drive/folders/1kBGAWp7IjL9x-8be754puKVX6TlitXhV';
-const RESUME_VIEW = RESUME_URL;
-const RESUME_DOWNLOAD = RESUME_URL;
+// ShashikantNalawadeJavaDeveloperResume.pdf in the shared Google Drive folder.
+const RESUME_ID = '1pdFcbAAN6uDNG_o_76n7q2dRuz55NNks';
+const RESUME_VIEW = `https://drive.google.com/file/d/${RESUME_ID}/view`;
+const RESUME_DOWNLOAD = `https://drive.google.com/uc?export=download&id=${RESUME_ID}`;
 const WHATSAPP = 'https://wa.me/919356716443?text=Hi%20Shashikant%2C%20I%20found%20your%20portfolio.';
 
 const proof = [
