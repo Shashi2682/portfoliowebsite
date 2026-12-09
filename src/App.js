@@ -1,523 +1,524 @@
-
 import { useState } from 'react';
 import './App.css';
-import profileImage from './assets/shashikant-profile.png';
+import portrait from './assets/shashikant-portrait.jpg';
+import GithubPage from './GithubPage';
 
-const stats = [
-  { value: '1 yr', label: 'Software apprenticeship' },
-  { value: '5', label: 'Featured projects' },
-  { value: '2', label: 'Backend ecosystems' },
-  { value: '7.8', label: 'B.Tech CGPA' },
+const EMAIL = 'nshashikant919@gmail.com';
+const PHONE = '+91-9356716443';
+const GITHUB = 'https://github.com/Shashi2682';
+const LINKEDIN = 'https://www.linkedin.com/in/shashikant-nalawade';
+// New resume (Google Drive folder). Both buttons use it until there's a direct link to the PDF file.
+const RESUME_URL = 'https://drive.google.com/drive/folders/1kBGAWp7IjL9x-8be754puKVX6TlitXhV';
+const RESUME_VIEW = RESUME_URL;
+const RESUME_DOWNLOAD = RESUME_URL;
+const WHATSAPP = 'https://wa.me/919356716443?text=Hi%20Shashikant%2C%20I%20found%20your%20portfolio.';
+
+const proof = [
+  { value: '97%', label: 'faster API in production' },
+  { value: '80%+', label: 'unit test coverage' },
+  { value: '100%', label: 'protected endpoints secured' },
+  { value: '20+', label: 'sprints shipped on time' },
 ];
 
-const skillGroups = [
-  {
-    title: 'Backend Engineering',
-    items: ['Java 21', 'Spring Boot', '.NET 8 Web API', 'ASP.NET Core', 'RESTful Services', 'OOP', 'Clean Architecture'],
-  },
-  {
-    title: 'Frontend & UX',
-    items: ['React', 'HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'Component Architecture'],
-  },
-  {
-    title: 'Databases & Cloud',
-    items: ['PostgreSQL 14', 'MySQL', 'AWS S3', 'IAM', 'Lambda', 'Docker', 'Kubernetes'],
-  },
-  {
-    title: 'DevOps & Delivery',
-    items: ['Terraform (IaC)', 'CI/CD Pipelines', 'Git', 'GitHub', 'Azure Boards', 'VS Code', 'Visual Studio', 'Postman', 'Swagger/OpenAPI', 'GitHub Copilot', 'Claude Code'],
-  },
-  {
-    title: 'Ways of Working',
-    items: ['Agile', 'Cross-functional Collaboration', 'Technical Documentation', 'Problem-Solving'],
-  },
+const stack = [
+  'Java 21', 'Spring Boot', 'Spring Security', 'Microservices', 'Spring Data JPA', 'Hibernate',
+  'PostgreSQL', 'AWS S3', 'AWS Lambda', 'Terraform', 'Docker', 'Kubernetes', 'JUnit', 'Mockito', 'React',
 ];
 
-const experience = [
+const reasons = [
   {
-    role: 'Software Technical Apprentice',
-    company: 'S&P Global Technology Resources',
-    location: 'Hyderabad, India',
-    period: 'June 2025 — June 2026',
-    project: 'Global Trade Application',
-    tags: ['.NET 8 Web API Core', 'PostgreSQL 14', 'AWS', 'Terraform'],
-    points: [
-      'Engineered .NET 8 Web API endpoints for CRUD operations with robust validation, error handling, PostgreSQL 14 database consistency checks, and unit testing.',
-      'Built secure AWS S3 upload/download APIs using time-limited pre-signed URLs, state-machine metadata APIs, S3 client libraries, and PostgreSQL persistence, reducing response time from 5 minutes to 8–40 seconds.',
-      'Developed scheduled AWS Lambda functions to invoke specific API endpoints and automate backend workflows; provisioned Lambda and related AWS infrastructure using Terraform.',
-      'Configured dual database connection strings with appropriate read/write permissions for simultaneous multi-database connectivity.',
-      'Worked on microservices-oriented API design by decoupling domain logic into independently deployable service modules with well-defined contracts.',
-      'Architected OAuth2 authorization with IdP integration, RBAC, and token/refresh flows; followed SOLID, Clean Architecture, secure coding practices, and structured code reviews.',
-      'Collaborated with Product, QA, and DevOps teams in Agile using Azure Boards; developed Azure DevOps CI/CD pipelines and provisioned secure AWS S3 resources with Terraform.',
-    ],
+    num: '01',
+    title: 'Proven in production',
+    text: 'I spent a year at S&P Global building Spring Boot APIs and microservices for a live Global Trade Application, used by real people on real data.',
+  },
+  {
+    num: '02',
+    title: 'Results with numbers',
+    text: 'I cut an API from 5 minutes to 8 seconds, secured every protected endpoint with OAuth2 and RBAC, and exposed zero credentials to clients.',
+  },
+  {
+    num: '03',
+    title: 'Tested before it ships',
+    text: 'My code has 80%+ JUnit and Mockito coverage, follows SOLID and Clean Architecture, and goes through code review before it merges.',
+  },
+  {
+    num: '04',
+    title: 'From the backend to the browser',
+    text: 'Spring Boot, PostgreSQL, AWS and Terraform, plus React when it’s needed. I designed, built and launched dharvexa.com on my own.',
   },
 ];
 
-const projects = [
+const askAnswers = [
   {
-    title: 'Dharvexa Global Trade',
-    type: 'Freelance Frontend Developer',
-    description:
-      'Developed a production-ready, responsive e-commerce experience for an agricultural export business with reusable sections, category pages, and WhatsApp-driven enquiry workflows.',
-    highlights: [
-      'Built reusable React pages, sections, data models, and UI components with dynamic product routing through React Router.',
-      'Implemented reusable enquiry modals that generate product-specific WhatsApp enquiries for direct business communication.',
-      'Integrated Google Sheets webhooks with validation, loading states, success/error handling, and Vite environment configuration.',
-      'Delivered responsive desktop, tablet, and mobile UI with CSS Grid, Flexbox, animations, transitions, backdrop filters, and reduced-motion support.',
-    ],
-    stack: ['React', 'Google Sheets Webhook', 'WhatsApp Integration', 'Claude Code'],
+    q: 'What do you build?',
+    a: 'Java backends: Spring Boot REST APIs and microservices with Spring Data JPA, Hibernate and Spring Security, running on PostgreSQL and AWS, with infrastructure written in Terraform. I build React frontends too when a product needs one.',
+  },
+  {
+    q: 'Where have you worked?',
+    a: 'S&P Global Technology Resources in Hyderabad, as a Software Technical Apprentice (Java Backend Developer) from June 2025 to June 2026, on the Global Trade Application.',
+  },
+  {
+    q: 'What’s your best result?',
+    a: 'I built Spring Boot APIs that read state machine metadata from S3 with the AWS SDK for Java and saved the results to PostgreSQL. Response time dropped from 5 minutes to 8–40 seconds, up to 97% faster.',
+  },
+  {
+    q: 'Can you relocate?',
+    a: 'Yes. I can relocate anywhere in India, or work remotely. I’m looking for Java Backend or Java Full Stack Developer roles and can start soon.',
+  },
+];
+
+const work = [
+  {
+    tag: 'Enterprise · Global Trade',
+    client: 'S&P Global: Global Trade Application',
+    outcome: 'A production API that went from 5 minutes to 8 seconds.',
+    detail: 'Java · Spring Boot · AWS S3 & Lambda · AWS SDK for Java · PostgreSQL · Terraform · OAuth2 + RBAC',
+    link: null,
+    tone: 'emerald',
+    big: '97%',
+  },
+  {
+    tag: 'E-commerce · Agriculture',
+    client: 'Dharvexa Global Trade',
+    outcome: 'A live export storefront that sends every enquiry to Sheets and WhatsApp, with no server to pay for.',
+    detail: 'React · React Router · Vite · CSS3 · Google Sheets webhook · WhatsApp',
     link: 'https://dharvexa.com',
-    linkLabel: 'Visit Website',
-    source: 'Website',
+    tone: 'gold',
+    big: 'Live',
   },
   {
-    title: 'Exam & Question Paper Management System',
-    type: 'Spring Boot REST API',
-    description:
-      'Created a full backend system for managing question papers and test questions with layered architecture, persistence, and secure user workflows.',
-    highlights: [
-      'Modeled one-to-many JPA relationships with cascade persistence and orphan removal.',
-      'Implemented custom exception handling using @RestControllerAdvice and DTO-based response shaping.',
-      'Designed clean controller-service-repository architecture for scalable APIs.',
-    ],
-    stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'JPA'],
-    link: 'https://github.com/Shashi2682',
-    linkLabel: 'View GitHub',
-    source: 'GitHub',
+    tag: 'Education · Backend',
+    client: 'Exam & Question Paper System',
+    outcome: '8+ REST endpoints that return the correct HTTP status for every error.',
+    detail: 'Java 21 · Spring Boot · Spring Data JPA · Hibernate · PostgreSQL · DTOs',
+    link: 'https://github.com/Shashi2682/SpringBootPractice',
+    tone: 'slate',
+    big: '8+',
   },
   {
-    title: 'AI Habit Tracker',
-    type: 'AI-Powered Habit Tracking Platform',
-    description:
-      'Built a full-stack habit tracking platform with dashboards, streaks, AI suggestions, and a polished React interface backed by Spring Boot APIs.',
-    highlights: [
-      'Implemented JWT auth, BCrypt hashing, protected routes, and centralized exception handling.',
-      'Shipped dashboards and progress tracking with PostgreSQL-based data modeling for streaks and stats.',
-      'Added productivity insights with AI-based recommendations and conversational analysis flows.',
-    ],
-    stack: ['React', 'Spring Boot', 'PostgreSQL', 'JWT'],
-    link: 'https://github.com/Shashi2682',
-    linkLabel: 'View GitHub',
-    source: 'GitHub',
+    tag: 'Productivity · AI',
+    client: 'AI Habit Tracker',
+    outcome: 'Streaks, dashboards and AI suggestions behind secure JWT auth.',
+    detail: 'React · Spring Boot · PostgreSQL · JWT · BCrypt',
+    link: GITHUB,
+    tone: 'emerald',
+    big: 'AI',
   },
   {
-    title: 'AI Resume Analyzer',
-    type: 'AI-Powered Resume Evaluation System',
-    description:
-      'Architected a full-stack application for resume judgment, ATS scoring, and actionable improvement feedback powered by AI-driven processing.',
-    highlights: [
-      'Built backend CRUD APIs for resume metadata, file handling, and AI-generated insights.',
-      'Created structured frontend upload flows for document processing and result review.',
-      'Developed a scalable modular architecture with environment-based configuration and service separation.',
-    ],
-    stack: ['React', 'Spring Boot', 'PostgreSQL', 'AI Workflow'],
-    link: 'https://github.com/Shashi2682',
-    linkLabel: 'View GitHub',
-    source: 'GitHub',
+    tag: 'Careers · AI',
+    client: 'AI Resume Analyzer',
+    outcome: 'Scores resumes for ATS fit and returns specific feedback.',
+    detail: 'React · Spring Boot · PostgreSQL · AI processing pipeline',
+    link: GITHUB,
+    tone: 'gold',
+    big: 'ATS',
   },
   {
-    title: 'Mechichs',
-    type: 'Vehicle Service & Rental Platform',
-    description:
-      'Developed a responsive platform connecting customers with local mechanics, garages, vehicle repair services, and rental options.',
-    highlights: [
-      'Built interactive sections for repair services, garage listings, vehicle rentals, pricing, and service information.',
-      'Implemented online appointment and vehicle-rental booking workflows through integrated forms.',
-      'Designed mobile-friendly navigation, card layouts, vehicle galleries, and optimized desktop/mobile sections.',
-    ],
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Web Design'],
-    link: 'https://github.com/Shashi2682',
-    linkLabel: 'View GitHub',
-    source: 'GitHub',
+    tag: 'Automotive · Web',
+    client: 'Mechichs',
+    outcome: 'Connects customers with mechanics, garages and vehicle rentals.',
+    detail: 'HTML5 · CSS3 · JavaScript · Responsive booking flows',
+    link: GITHUB,
+    tone: 'slate',
+    big: 'Web',
   },
+];
+
+const help = [
+  {
+    pain: '“Our API is slow and nobody knows why.”',
+    answer: 'I find the bottleneck and redesign the data path. At S&P Global that took a 5-minute API down to 8 seconds.',
+    link: '#work',
+    label: 'See the result',
+  },
+  {
+    pain: '“We can’t ship this until it’s secure.”',
+    answer: 'Spring Security with OAuth2, IdP integration, RBAC and token refresh flows. Pre-signed S3 URLs keep credentials away from clients.',
+    link: '#experience',
+    label: 'How I secure APIs',
+  },
+  {
+    pain: '“Our cloud setup was clicked together by hand.”',
+    answer: 'I write Terraform for S3, IAM, Lambda, encryption and lifecycle rules, so every environment is repeatable, versioned and compliant.',
+    link: '#skills',
+    label: 'Cloud & DevOps toolkit',
+  },
+  {
+    pain: '“The backend is one tangled service.”',
+    answer: 'I split it into microservices with clear contracts and layered Controller–Service–Repository code that follows SOLID and Clean Architecture.',
+    link: '#experience',
+    label: 'Architecture work',
+  },
+  {
+    pain: '“Every release breaks something.”',
+    answer: 'JUnit and Mockito on API and service layers to 80%+ coverage, Bean Validation, and consistent error responses.',
+    link: '#experience',
+    label: 'Quality practices',
+  },
+  {
+    pain: '“We need a site that actually brings in leads.”',
+    answer: 'Responsive React frontends with reusable components and real enquiry flows, like the live site at dharvexa.com.',
+    link: '#work',
+    label: 'See Dharvexa',
+  },
+];
+
+const experiencePoints = [
+  { metric: '97% faster', text: 'Built Spring Boot REST APIs that read state machine metadata from AWS S3 (AWS SDK for Java) and store results in PostgreSQL. Response time dropped from 5 min to 8–40 s.' },
+  { metric: '0 creds exposed', text: 'Enabled secure upload and download of large trade documents with time-limited S3 pre-signed URLs.' },
+  { metric: '100% secured', text: 'Integrated OAuth2 with an Identity Provider and added RBAC with access and refresh tokens in Spring Security.' },
+  { metric: '80%+ coverage', text: 'Wrote JUnit and Mockito tests for Spring Boot REST endpoints and service classes.' },
+  { metric: '3+ APIs', text: 'Delivered CRUD endpoints with Bean Validation, exception handling and passing database consistency checks.' },
+  { metric: '2 databases', text: 'Configured dual PostgreSQL data sources with separate read and write permissions.' },
+  { metric: 'Automated', text: 'Replaced hand-run backend jobs with scheduled AWS Lambda functions that call Spring Boot endpoints.' },
+  { metric: '100% compliant', text: 'Wrote Terraform for S3 with IAM roles, bucket policies, encryption, lifecycle rules and security tags.' },
+  { metric: 'Repeatable', text: 'Provisioned Lambda functions with Terraform, replacing manual console setup.' },
+  { metric: '20+ sprints', text: 'Shipped features on time with Product, QA and DevOps in Agile/Scrum using Azure Boards.' },
+];
+
+const feed = [
+  { cat: 'Languages', title: 'Java (8+, 21) · SQL · JavaScript (ES6) · HTML5 · CSS3' },
+  { cat: 'Core Java', title: 'OOP · Collections · Exception Handling · Streams API · Lambdas' },
+  { cat: 'Backend', title: 'Spring Boot · Spring MVC · Spring Data JPA · Hibernate · Spring Security · OAuth2 · REST · Microservices' },
+  { cat: 'Frontend', title: 'React · React Router · JavaScript · Responsive Web Design' },
+  { cat: 'Databases', title: 'PostgreSQL · MySQL · JPA / ORM · Database Design' },
+  { cat: 'Cloud & DevOps', title: 'AWS (S3, Lambda, IAM, SDK for Java) · Terraform · Docker · Kubernetes · CI/CD · Azure DevOps' },
+  { cat: 'Testing & Tools', title: 'JUnit · Mockito · Maven · Git · Postman · Swagger / OpenAPI · GitHub Copilot · Claude Code' },
+  { cat: 'Practices', title: 'Agile / Scrum · SOLID · Clean Architecture · Code Review · RBAC · Secure Coding' },
 ];
 
 const education = [
-  {
-    title: 'Bachelor of Technology in Computer Science and Engineering',
-    meta: 'Lovely Professional University, Punjab, India',
-    period: 'Aug 2021 — Aug 2025',
-    result: 'CGPA: 7.8',
-  },
-  {
-    title: 'Intermediate (Class XII)',
-    meta: 'Rashtriya Ucha Madhyamik Vidyalaya, Aurangabad, Maharashtra',
-    period: 'Apr 2020 — Mar 2021',
-    result: '84.50%',
-  },
-  {
-    title: 'Matriculation (Class X)',
-    meta: 'Gautam Public School, Kopargaon, Maharashtra',
-    period: 'Apr 2018 — Mar 2019',
-    result: '84.20%',
-  },
+  { title: 'B.Tech, Computer Science & Engineering', meta: 'Lovely Professional University, Punjab', period: '2021 — 2025', result: 'CGPA 7.8' },
+  { title: 'Class XII (Intermediate)', meta: 'Rashtriya Ucha Madhyamik Vidyalaya, Aurangabad', period: '2021', result: '84.50%' },
+  { title: 'Class X (Matriculation)', meta: 'Gautam Public School, Kopargaon', period: '2019', result: '84.20%' },
 ];
 
+function Arrow() {
+  return <span className="arrow" aria-hidden="true">→</span>;
+}
+
+function AskBox({ id }) {
+  const [active, setActive] = useState(null);
+  return (
+    <div className="ask glass" id={id}>
+      <div className="ask-head">
+        <span className="ask-dot" aria-hidden="true" />
+        <span className="ask-label">Ask me anything</span>
+      </div>
+      <div className="ask-chips">
+        {askAnswers.map((item, i) => (
+          <button
+            key={item.q}
+            type="button"
+            aria-pressed={active === i}
+            className={`chip ${active === i ? 'is-active' : ''}`}
+            onClick={() => setActive(active === i ? null : i)}
+          >
+            {item.q}
+          </button>
+        ))}
+      </div>
+      <div className="ask-answer" aria-live="polite">
+        {active !== null ? <p key={active}>{askAnswers[active].a}</p> : <p className="muted">Pick a question for a quick answer.</p>}
+      </div>
+    </div>
+  );
+}
+
+function SectionHead({ label, title, intro }) {
+  return (
+    <header className="section-head">
+      <p className="label">{label}</p>
+      <h2>{title}</h2>
+      {intro && <p className="intro">{intro}</p>}
+    </header>
+  );
+}
+
 function App() {
-  const [sceneTilt, setSceneTilt] = useState({ x: 0, y: 0 });
-
-  const handleSceneMove = (event) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    setSceneTilt({ x: y * -12, y: x * 14 });
-  };
-
-  const resetScene = () => setSceneTilt({ x: 0, y: 0 });
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const visibleWork = showAll ? work : work.slice(0, 3);
+  const closeMenu = () => setMenuOpen(false);
+  const isGithub = window.location.pathname.replace(/\/+$/, '') === '/github';
+  const base = isGithub ? '/' : '';
 
   return (
-    <div className="page-shell">
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <div className="page-glow" aria-hidden="true" />
 
-      <aside className="quick-contact" aria-label="Quick contact">
-        <a
-          className="quick-contact-button quick-contact-whatsapp"
-          href="https://wa.me/919356716443?text=Hi%20Shashikant%2C%20I%20found%20your%20portfolio."
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Message Shashikant on WhatsApp"
-          title="Message on WhatsApp"
-        >
-          <span className="contact-bubble">Message me</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.5 3.5A11.8 11.8 0 0 0 12.08 0C5.55 0 .24 5.3.24 11.84c0 2.08.54 4.1 1.57 5.88L.14 24l6.43-1.64a11.8 11.8 0 0 0 5.51 1.4h.01c6.53 0 11.84-5.31 11.84-11.84 0-3.17-1.23-6.15-3.43-8.42ZM12.09 21.7h-.01a9.82 9.82 0 0 1-5.01-1.37l-.36-.22-3.82.98 1.02-3.72-.23-.38a9.83 9.83 0 0 1-1.51-5.15C2.17 6.4 6.62 1.97 12.09 1.97c2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.02c0 5.46-4.44 9.8-9.91 9.8Zm5.4-7.36c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.28-.47-2.44-1.5-.9-.8-1.51-1.78-1.69-2.08-.18-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
-          </svg>
+      <header className="nav">
+        <a className="logo" href={`${base}#top`} onClick={closeMenu}>
+          <span className="logo-mark">SN</span>
+          <span>Shashikant<span className="dot">.</span></span>
         </a>
-        <a
-          className="quick-contact-button quick-contact-email"
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=nshashikant919@gmail.com&su=Portfolio%20enquiry"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Email Shashikant"
-          title="Open Gmail"
+        <button
+          className="menu-btn"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="nav-links"
+          onClick={() => setMenuOpen(!menuOpen)}
         >
-          <span className="contact-bubble">Email me</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#EA4335" d="M3 5.2A2.2 2.2 0 0 1 5.2 3h13.6A2.2 2.2 0 0 1 21 5.2v1.2l-9 6.8-9-6.8V5.2Z" />
-            <path fill="#4285F4" d="M3 6.4v12.4A2.2 2.2 0 0 0 5.2 21H8V10.2L3 6.4Z" />
-            <path fill="#34A853" d="M21 6.4v12.4a2.2 2.2 0 0 1-2.2 2.2H16V10.2l5-3.8Z" />
-            <path fill="#FBBC04" d="m8 10.2 4 3 4-3V21H8V10.2Z" />
-          </svg>
-        </a>
-      </aside>
-
-      <header className="topbar">
-        <nav className="navbar" aria-label="Main navigation">
-          <a className="brand" href="#home" aria-label="Shashikant home">
-            <span className="brand-mark">SK</span>
-            <span>Shashikant</span>
+          {menuOpen ? 'Close' : 'Menu'}
+        </button>
+        <nav id="nav-links" className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main">
+          <a href={`${base}#why`} onClick={closeMenu}>Why Me</a>
+          <a href={`${base}#work`} onClick={closeMenu}>Work</a>
+          <a href={`${base}#experience`} onClick={closeMenu}>Experience</a>
+          <a href={`${base}#skills`} onClick={closeMenu}>Skills</a>
+          <a href="/github" className={isGithub ? 'is-current' : undefined} aria-current={isGithub ? 'page' : undefined} onClick={closeMenu}>GitHub</a>
+          <a href={LINKEDIN} className="nav-ext" target="_blank" rel="noreferrer" aria-label="LinkedIn profile (opens in a new tab)" onClick={closeMenu}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" /></svg>
+            <span>LinkedIn</span>
           </a>
-
-          <div className="nav-links">
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#education">Education</a>
-          </div>
-
-          <a className="nav-cta" href="mailto:nshashikant919@gmail.com">Contact Me</a>
+          <a href={`${base}#contact`} className="nav-cta" onClick={closeMenu}>Hire Me</a>
         </nav>
       </header>
 
-      <main className="main-shell" id="home">
-        <section className="hero section">
-          <div>
-            <span className="eyebrow">Open to backend & full-stack roles</span>
-            <h1>
-              Shashikant Kiran <span className="gradient-text">Nalawade</span>
-            </h1>
-            <p className="hero-subtitle">
-              Backend Developer | Java | .NET | React | AWS | PostgreSQL
-            </p>
-            <p className="hero-summary">
-              Results-driven backend developer focused on secure, cloud-native enterprise applications and full-stack delivery.
-              I build scalable REST APIs, automate infrastructure, and translate product requirements into resilient systems that perform in production.
-            </p>
+      {isGithub ? <GithubPage /> : (
+      <main id="main">
+        {/* Hero */}
+        <div className="hero-wrap" id="top">
+          <div className="blob blob-1" aria-hidden="true" />
+          <div className="blob blob-2" aria-hidden="true" />
+          <div className="blob blob-3" aria-hidden="true" />
+          <div className="grid-lines" aria-hidden="true" />
 
-            <div className="cta-row">
-              <a
-                className="primary-btn"
-                href="https://drive.google.com/uc?export=download&id=1DatoObiosmWHhpvrk2T9ggy78J3a69A2"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Download Resume
-              </a>
-              <a
-                className="secondary-btn"
-                href="https://drive.google.com/file/d/1DatoObiosmWHhpvrk2T9ggy78J3a69A2/view?usp=sharing"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View Resume
-              </a>
-              <a className="secondary-btn" href="#projects">
-                View Projects
-              </a>
-            </div>
-
-            <div className="profile-meta">
-              <span className="pill">nshashikant919@gmail.com</span>
-              <span className="pill">+91-9356716443</span>
-              <span className="pill">Hyderabad, India</span>
-            </div>
-          </div>
-
-          <div
-            className="hero-visual"
-            aria-label="Interactive 3D profile card"
-            onMouseMove={handleSceneMove}
-            onMouseLeave={resetScene}
-            style={{ '--scene-x': `${sceneTilt.x}deg`, '--scene-y': `${sceneTilt.y}deg` }}
-          >
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="identity-card">
-              <div className="card-glare" />
-              <div className="card-topline">
-                <span className="status-dot" />
-                <span>PORTFOLIO / 2026</span>
-                <span className="card-index">SN-001</span>
-              </div>
-              <div className="identity-main">
-                <div className="avatar-wrap">
-                  <div className="avatar">
-                    <img src={profileImage} alt="Shashikant Kiran Nalawade" />
-                  </div>
-                  <span className="portrait-ring" />
-                </div>
-
-                <div className="identity-copy">
-                  <span className="identity-kicker">BACKEND DEVELOPER</span>
-                  <h2>Shashikant<br /><strong>Nalawade</strong></h2>
-                  <p>Java · .NET · React · AWS</p>
-                  <span className="available"><i /> Available for opportunities</span>
-                </div>
-              </div>
-
-              <div className="identity-divider" />
-              <div className="identity-details">
-                <div>
-                  <span>FOCUS</span>
-                  <strong>Cloud-native APIs</strong>
-                </div>
-                <div>
-                  <span>BASED IN</span>
-                  <strong>Hyderabad, IN</strong>
-                </div>
-                <div>
-                  <span>STACK</span>
-                  <strong>Spring / .NET</strong>
-                </div>
-              </div>
-              <div className="card-footer">
-                <span>SECURE SYSTEMS · CLEAN CODE</span>
-                <span>↗</span>
-              </div>
-            </div>
-            <div className="scene-shadow" />
-          </div>
-        </section>
-
-        <section className="stat-grid" aria-label="Key profile stats">
-          {stats.map((stat) => (
-            <div className="stat-card" key={stat.label}>
-              <div className="stat-value">{stat.value}</div>
-              <div className="stat-label">{stat.label}</div>
-            </div>
-          ))}
-        </section>
-
-        <section className="section section-surface" id="about">
-          <div className="section-heading" data-index="01">
-            <h2>About Me</h2>
-            <span>Profile</span>
-          </div>
-
-          <div className="about-grid">
-            <div className="panel">
-              <p>
-                I am a backend-focused engineer with hands-on experience delivering scalable enterprise APIs and cloud-enabled systems.
-                My work combines .NET and Java ecosystems with secure architecture, automation, and performance optimization for production workloads.
+          <section className="hero">
+            <div className="hero-copy">
+              <span className="status glass">
+                <i aria-hidden="true" /> Available now · Relocate anywhere in India or remote
+              </span>
+              <p className="hero-role">Java Backend Developer · ex-S&amp;P Global</p>
+              <h1>
+                I took a <span className="strike">5-minute</span> API down to{' '}
+                <span className="grad">8&nbsp;seconds.</span>
+              </h1>
+              <p className="lede">
+                I’m <strong>Shashikant Kiran Nalawade</strong>. I build Spring Boot APIs and microservices on AWS that are
+                <em> fast</em>, <em>secure</em> and <em>tested</em>, and I’m ready to do the same for your team.
               </p>
-              <p>
-                I enjoy working across the stack, from database design and service contracts to frontend polish and deployment automation.
-                The focus is always on reliability, maintainability, and business value.
-              </p>
+              <div className="hero-ctas">
+                <a className="btn btn-primary" href={RESUME_VIEW} target="_blank" rel="noreferrer">View my resume <Arrow /></a>
+                <a className="btn btn-glass" href={`mailto:${EMAIL}?subject=Interview%20opportunity`}>Let’s talk</a>
+                <a className="link" href={RESUME_DOWNLOAD} target="_blank" rel="noreferrer">Download resume ↓</a>
+              </div>
+
+              <ul className="proof">
+                {proof.map((p) => (
+                  <li className="glass proof-item" key={p.label}>
+                    <strong>{p.value}</strong>
+                    <span>{p.label}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="panel">
-              <div className="feature-list">
-                <div className="feature-item">
-                  <div className="feature-badge">01</div>
-                  <div>
-                    <strong>Secure API Design</strong>
-                    <span>OAuth2, RBAC, validation, and clean error handling.</span>
-                  </div>
-                </div>
-                <div className="feature-item">
-                  <div className="feature-badge">02</div>
-                  <div>
-                    <strong>Cloud-Native Delivery</strong>
-                    <span>AWS, Terraform, Lambda, and CI/CD automation.</span>
-                  </div>
-                </div>
-                <div className="feature-item">
-                  <div className="feature-badge">03</div>
-                  <div>
-                    <strong>Product Mindset</strong>
-                    <span>Full-stack thinking with a strong focus on user outcomes.</span>
-                  </div>
-                </div>
+            <div className="hero-visual">
+              <div className="portrait-ring" aria-hidden="true" />
+              <figure className="portrait">
+                <img src={portrait} alt="Shashikant Kiran Nalawade in a black suit" />
+              </figure>
+
+              <div className="float float-stat glass">
+                <span className="float-kicker">API response time</span>
+                <strong>5 min <span className="grad">→ 8 s</span></strong>
+                <span className="float-sub">Global Trade App · S&amp;P Global</span>
+              </div>
+
+              <div className="float float-code glass" aria-hidden="true">
+                <div className="code-dots"><i /><i /><i /><span>DocumentController.java</span></div>
+                <pre>
+                  <span className="an">@GetMapping</span>(<span className="st">"/{'{'}id{'}'}/upload-url"</span>){'\n'}
+                  <span className="kw">public</span> URL <span className="fn">uploadUrl</span>(String id) {'{'}{'\n'}
+                  {'  '}<span className="kw">return</span> s3.<span className="fn">presign</span>(id, <span className="nu">15</span>);{'\n'}
+                  {'}'}
+                </pre>
+              </div>
+
+              <div className="float float-badge glass">
+                <span className="badge-icon" aria-hidden="true">✓</span>
+                <span><strong>1 year</strong> at S&amp;P Global</span>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="section section-surface" id="experience">
-          <div className="section-heading" data-index="02">
-            <h2>Experience</h2>
-            <span>Career</span>
-          </div>
-
-          <div className="experience-grid">
-            {experience.map((item) => (
-              <article className="timeline-item" key={item.role}>
-                <span className="timeline-marker">01</span>
-                <div className="timeline-head">
-                  <div>
-                    <div className="timeline-role">{item.role}</div>
-                    <div className="timeline-meta">
-                      {item.company} | {item.location}
-                    </div>
-                    <div className="timeline-meta">Project: {item.project}</div>
-                  </div>
-                  <span className="timeline-badge">{item.period}</span>
-                </div>
-
-                <div className="skill-tags" style={{ marginTop: '1rem' }}>
-                  {item.tags.map((tag) => (
-                    <span className="tag" key={tag}>{tag}</span>
-                  ))}
-                </div>
-
-                <ul>
-                  {item.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section section-surface" id="skills">
-          <div className="section-heading" data-index="03">
-            <h2>Skills</h2>
-            <span>Tooling</span>
-          </div>
-
-          <div className="skill-grid">
-            {skillGroups.map((group) => (
-              <div className="skill-card" key={group.title}>
-                <h3>{group.title}</h3>
-                <div className="skill-tags">
-                  {group.items.map((item) => (
-                    <span className="tag" key={item}>{item}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="section" id="projects">
-          <div className="section-heading" data-index="04">
-            <h2>Projects</h2>
-            <span>Selected work</span>
-          </div>
-
-          <div className="projects-grid">
-            {projects.map((project, index) => (
-              <article className="project-card" key={project.title}>
-                <span className="project-number">0{index + 1}</span>
-                <div className="project-header">
-                  <div>
-                    <h3>{project.title}</h3>
-                    <h4>{project.type}</h4>
-                  </div>
-                  <span className="timeline-badge">{project.source}</span>
-                </div>
-
-                <p>{project.description}</p>
-
-                <ul className="project-list">
-                  {project.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-
-                <div className="project-tags">
-                  {project.stack.map((tech) => (
-                    <span className="tag" key={tech}>{tech}</span>
-                  ))}
-                </div>
-
-                <div style={{ marginTop: '1rem' }}>
-                  <a href={project.link} target="_blank" rel="noreferrer">
-                    {project.linkLabel} →
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section section-surface" id="education">
-          <div className="section-heading" data-index="05">
-            <h2>Education</h2>
-            <span>Academic background</span>
-          </div>
-
-          <div className="education-grid">
-            {education.map((item) => (
-              <article className="education-card" key={item.title}>
-                <div className="education-head">
-                  <div>
-                    <div className="education-title">{item.title}</div>
-                    <div className="education-meta">{item.meta}</div>
-                  </div>
-                  <span className="timeline-badge">{item.period}</span>
-                </div>
-                <ul>
-                  <li>{item.result}</li>
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section" id="contact">
-          <div className="contact-panel">
-            <div>
-              <h2>Let’s build something impactful.</h2>
-              <p>Open to backend, full-stack, and cloud engineering opportunities.</p>
+          <div className="marquee" aria-label="Tech stack">
+            <div className="marquee-track">
+              {[...stack, ...stack].map((s, i) => (
+                <span key={`${s}-${i}`} aria-hidden={i >= stack.length}>{s}</span>
+              ))}
             </div>
+          </div>
+        </div>
 
-            <div className="contact-actions">
-              <a className="primary-btn" href="mailto:nshashikant919@gmail.com">Email Me</a>
-              <a className="secondary-btn" href="https://github.com/Shashi2682" target="_blank" rel="noreferrer">
-                GitHub
-              </a>
+        {/* Why hire me */}
+        <section className="section" id="why">
+          <SectionHead
+            label="Why hire me"
+            title={<>Why I’m worth <span className="serif">the interview.</span></>}
+            intro="I'm a junior on paper, but I've done production work: shipped, measured and reviewed."
+          />
+          <div className="why-grid">
+            {reasons.map((r) => (
+              <article className="why-card glass" key={r.num}>
+                <span className="why-num">{r.num}</span>
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+              </article>
+            ))}
+          </div>
+          <AskBox id="ask" />
+        </section>
+
+        {/* Featured work */}
+        <section className="section" id="work">
+          <SectionHead
+            label="Featured work"
+            title={<>Proof, <span className="serif">not promises.</span></>}
+            intro="Enterprise APIs, a live production storefront and Spring Boot builds. Each one has a result you can check."
+          />
+
+          <div className="work-grid">
+            {visibleWork.map((item, i) => (
+              <article className={`work-card glass tone-${item.tone}`} key={item.client}>
+                <div className="work-media">
+                  <span className="work-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="work-big" aria-hidden="true">{item.big}</span>
+                </div>
+                <div className="work-body">
+                  <span className="work-tag">{item.tag}</span>
+                  {item.link ? (
+                    <a className="work-client" href={item.link} target="_blank" rel="noreferrer">{item.client} ↗</a>
+                  ) : (
+                    <span className="work-client">{item.client}</span>
+                  )}
+                  <h3>{item.outcome}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <button className="link link-btn" type="button" onClick={() => setShowAll(!showAll)}>
+            {showAll ? 'Show less' : 'See more work'} <Arrow />
+          </button>
+        </section>
+
+        {/* How I help */}
+        <section className="section" id="help">
+          <SectionHead
+            label="How I help"
+            title={<>Sound familiar? <span className="serif">I’ve fixed it before.</span></>}
+          />
+          <div className="help-grid">
+            {help.map((item) => (
+              <article className="help-card" key={item.pain}>
+                <blockquote>{item.pain}</blockquote>
+                <p>{item.answer}</p>
+                <a className="link" href={item.link}>{item.label} <Arrow /></a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section className="section" id="experience">
+          <SectionHead
+            label="Experience · June 2025 – June 2026"
+            title={<>Java Backend Developer, <span className="serif">S&amp;P Global.</span></>}
+            intro="Software Technical Apprentice · Hyderabad · Global Trade Application · Java, Spring Boot, PostgreSQL, AWS, Terraform, Azure DevOps"
+          />
+          <ol className="exp-list">
+            {experiencePoints.map((p) => (
+              <li key={p.text}>
+                <span className="exp-metric">{p.metric}</span>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Skills */}
+        <section className="section" id="skills">
+          <SectionHead
+            label="Technical skills"
+            title={<>The <span className="serif">toolkit.</span></>}
+            intro="What I use every day, plus where I learned it."
+          />
+          <div className="feed">
+            {feed.map((f) => (
+              <article className="feed-card glass" key={f.cat}>
+                <span className="feed-cat">{f.cat}</span>
+                <h3>{f.title}</h3>
+              </article>
+            ))}
+            {education.map((e) => (
+              <article className="feed-card glass feed-edu" key={e.title}>
+                <span className="feed-cat">Education · {e.period}</span>
+                <h3>{e.title}</h3>
+                <p>{e.meta} · <strong>{e.result}</strong></p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Closing CTA */}
+        <section className="cta" id="contact">
+          <div className="blob blob-cta-1" aria-hidden="true" />
+          <div className="blob blob-cta-2" aria-hidden="true" />
+          <div className="cta-inner glass">
+            <img className="cta-avatar" src={portrait} alt="" />
+            <h2>Your next backend hire is <span className="grad">one message away.</span></h2>
+            <p>I’m looking for Java Backend and Java Full Stack Developer roles, anywhere in India or remote. I usually reply within a day.</p>
+            <div className="cta-actions">
+              <a className="btn btn-primary" href={`mailto:${EMAIL}?subject=Interview%20opportunity`}>Email me <Arrow /></a>
+              <a className="btn btn-glass" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+              <a className="btn btn-glass" href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
             </div>
           </div>
         </section>
-
-        <div className="footer-note">© 2026 Shashikant Kiran Nalawade. Crafted for high-impact software engineering roles.</div>
       </main>
-    </div>
+      )}
+
+      <footer className="footer">
+        <div className="footer-top">
+          <div>
+            <a className="logo" href={`${base}#top`}>
+              <span className="logo-mark">SN</span>
+              <span>Shashikant<span className="dot">.</span></span>
+            </a>
+            <p className="footer-role">Java Backend Developer · Java Full Stack Developer</p>
+            <p className="footer-contact">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
+              <a href={`tel:${PHONE.replace(/-/g, '')}`}>{PHONE}</a><br />
+              Hyderabad, India
+            </p>
+          </div>
+          <nav className="footer-links" aria-label="Explore">
+            <p className="label">Explore</p>
+            <a href={`${base}#why`}>Why Me</a>
+            <a href={`${base}#work`}>Work</a>
+            <a href={`${base}#help`}>How I Help</a>
+            <a href={`${base}#experience`}>Experience</a>
+            <a href={`${base}#skills`}>Skills</a>
+            <a href="/github">GitHub Dashboard</a>
+            <a href={RESUME_VIEW} target="_blank" rel="noreferrer">Resume</a>
+          </nav>
+          <AskBox id="ask-footer" />
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 Shashikant Kiran Nalawade</span>
+          <span className="socials">
+            <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>
+            <a href={`mailto:${EMAIL}`}>Email</a>
+          </span>
+        </div>
+      </footer>
+    </>
   );
 }
 

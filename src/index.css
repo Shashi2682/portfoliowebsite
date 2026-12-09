@@ -1,16 +1,4 @@
-html {
-  background: #06141f;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-}
-
-#root {
-  min-height: 100vh;
-}
-
-a {
-  -webkit-tap-highlight-color: transparent;
-}
+html { background: #07100c; scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; min-width: 320px; }
+#root { min-height: 100vh; }
+a { -webkit-tap-highlight-color: transparent; }
